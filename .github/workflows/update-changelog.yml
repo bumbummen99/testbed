@@ -36,6 +36,7 @@ jobs:
           commit-message: Update CHANGELOG
           title: Update CHANGELOG
           body: Automatically update CHANGELOG.md with the latest release notes.
+          sign-commits: true
 
       - name: Trigger tests
         if: steps.pull-request.outputs.pull-request-operation == 'created' || steps.pull-request.outputs.pull-request-operation == 'updated'
