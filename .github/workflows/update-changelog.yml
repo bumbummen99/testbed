@@ -32,3 +32,9 @@ jobs:
           branch: master
           commit_message: Update CHANGELOG
           file_pattern: CHANGELOG.md
+
+      - name: Trigger tests
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run tests.yml --ref update-changelog
