@@ -27,7 +27,7 @@ jobs:
           release-notes: ${{ github.event.release.body }}
 
       - name: Create Pull Request
-        id: cpr
+        id: pull-request
         uses: peter-evans/create-pull-request@v7
         with:
           branch: update-changelog
@@ -38,6 +38,7 @@ jobs:
           body: Automatically update CHANGELOG.md with the latest release notes.
 
       - name: Trigger tests
+        if: steps.pull-request.outputs.pull-request-operation == 'created' || steps.pull-request.outputs.pull-request-operation == 'updated'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
